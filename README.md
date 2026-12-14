@@ -1,6 +1,6 @@
 # Make an Anime - Claude Code Plugin
 
-A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX. It works at any length, from a 12-second scene to a full episode.
+A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX. It combines MiniMax H3 Max for static dialogue with Alibaba Happy WAN for action and other footage, both through Fal. It works at any length, from a 12-second scene to a full episode.
 
 <img src="https://github.com/user-attachments/assets/64abaa31-71bf-4c0e-ae8e-99db67edc366" alt="Four frames, one from each example: two friends by a vending machine, a scientist and his assistant in a lab, a Muay Thai fighter against a karate fighter at sunset, and a grandmother and granddaughter in an omelette shop" width="100%">
 
@@ -69,7 +69,41 @@ Claude reads the story, writes a production plan (cast, voices, shot list, every
 
 Reference photos are optional: original characters are designed from text. Use photos of real people only with their consent.
 
-Video selection defaults to **auto**: **MiniMax H3 Max at 768P for static dialogue**, and **Happy WAN at 720p for everything else**. Named mouth tracks (`audio: <character>`) default to static dialogue; mark substantial character movement with `motion: action` to use Happy WAN. Camera movement alone does not make a talking shot action. Explicit per-shot `model` overrides are preserved. See [hybrid routing](skills/make-an-anime/references/hybrid-video.md). Seedance remains an explicit option at 480p; see [Seedance settings](skills/make-an-anime/references/seedance.md).
+## Video models through Fal
+
+Video selection defaults to **`model: auto`**, choosing a model for each shot or character clip:
+
+| Footage | Model | Default generation resolution |
+| --- | --- | --- |
+| Static dialogue: talking in place, including small gestures | MiniMax H3 Max | 768P |
+| Action, moving dialogue, scenery and other animation | Alibaba Happy WAN | 720p |
+
+H3 receives the speaker's recorded voice as target audio for lip-sync. Happy WAN handles the other motion; its reference audio can guide timing, but does not guarantee accurate lip-sync. The finished edit uses the project's voice, music and sound-effects mix. Both models' footage is assembled locally into the 1080p delivery.
+
+Happy WAN uses Fal's [image-to-video endpoint](https://fal.ai/models/alibaba/happy-wan/image-to-video) for a painted starting frame and an optional ending frame. Shots with audio or other reference media use its [reference-to-video endpoint](https://fal.ai/models/alibaba/happy-wan/reference-to-video). Reference mode cannot pin an ending frame. The same Fal API key covers both models; no separate Alibaba account is needed.
+
+In `04_shots.yml`, a named `audio:` track identifies dialogue. Mark substantial character movement with `motion: action`; camera movement alone does not change a talking shot's classification:
+
+```yaml
+- name: answer
+  image: answer
+  frames: 72
+  audio: mei
+  motion: static       # H3, with Mei's voice as target audio
+  prompt: Mei answers quietly, with small mouth movements.
+  camera: slow push-in
+- name: running_reply
+  image: run
+  frames: 72
+  audio: mei
+  motion: action       # Happy WAN, with reference audio
+  prompt: Mei runs down the aisle while calling back.
+  camera: track alongside the runner
+```
+
+Use `model: h3` or `model: happy-wan` to override a particular shot. A full soundtrack (`audio: true`) alone does not identify dialogue; add `dialogue: true` for a static speaking performance. Happy WAN generation durations round up to whole seconds, and the local edit trims them to the requested frame count.
+
+Existing cached takes stay reusable when model settings change. To deliberately replace a take, use `ONLY=<shot> FORCE=1` with `gen:shots`. See [hybrid routing](skills/make-an-anime/references/hybrid-video.md) and [Happy WAN settings](skills/make-an-anime/references/happy-wan.md) for selection precedence, reference inputs and resolution overrides. Seedance remains an explicit option at 480p; see [Seedance settings](skills/make-an-anime/references/seedance.md).
 
 ## How a scene is made
 
