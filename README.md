@@ -6,33 +6,39 @@ A Claude Code plugin that turns a story into a finished anime: character sheets,
 
 ## Examples
 
-All four were made with the plugin, with Japanese voices and English subtitles, and they show how far the same steps can stretch. Sound on.
+These four films use MiniMax H3 Max for static dialogue and Happy WAN for action and other footage, with Japanese voices and English subtitles. The hybrid edits preserve the original voices, music and timing. Sound on.
 
 ### The Last One: slice of life, 12 s
 
 Two university friends have just missed the last train home. Across the rice fields it shrinks into the distance, and the only question left is what to get from the vending machine.
 
-https://github.com/user-attachments/assets/4be1633c-94f1-4c79-97c5-e8a69d96edc2
+https://github.com/user-attachments/assets/bde31cf1-0218-4ca4-beda-99c5cac3d15b
 
 ### The Invention of the Century: comedy, 20 s
 
 A theatrical scientist unveils a shrinking fluid in his cramped lab. His deadpan assistant thinks it's melon soda, and then she eats the evidence.
 
-https://github.com/user-attachments/assets/7ec2cd36-a097-406c-b1a9-072a2deb27ed
+https://github.com/user-attachments/assets/143259fd-2adb-4e7f-bdaa-c86f51295cfe
 
 ### One Round at the River: fight, 17 s
 
 A cocky Muay Thai fighter challenges a calm karate man to one fight on a riverbank at sunset, with hard hand-to-hand contact and no superpowers.
 
-https://github.com/user-attachments/assets/9be8bfb9-86dc-4d77-ba8d-c2e7a2b92733
+https://github.com/user-attachments/assets/f71c89bd-6766-4d01-9e10-f733035b729f
 
 ### Too Salty: cooking drama, 74 s
 
-For 91 days, Hana has tried to make her grandmother's rolled omelette, and every morning she hears the same verdict. Then one morning she leaves out the salt. This is the longest of the four, a whole short story told in 19 shots, painted with GPT Image 2.6.
+For 91 days, Hana has tried to make her grandmother's rolled omelette, and every morning she hears the same verdict. Then one morning she leaves out the salt. This is the longest of the four, a whole short story told in 19 shots, painted with GPT Image 2.6. The held drawing and repeated bite remain part of the original edit.
 
-https://github.com/user-attachments/assets/352d902c-39b4-4511-8496-56b03737c028
+https://github.com/user-attachments/assets/ca577157-e0fd-4e65-b780-bcd6cdd28b9d
 
 The toolkit also works at full length: it was first used for a narrated anime documentary of over 12 minutes, in about 40 scenes. See [Full episodes](#full-episodes).
+
+### Sample Seven: lab comedy, 14 s
+
+A graduate student waits for a flask to turn blue, then races across the lab to show her sceptical professor. This compact English-language example also combines H3 dialogue with Happy WAN motion.
+
+https://github.com/user-attachments/assets/0c04eed7-9771-4d35-a56e-9992931920dd
 
 ## Installation
 
@@ -201,7 +207,7 @@ bundle exec rspec --tag media    # includes a whole scene with synthetic media
 
 ## Bonus: behind the scenes
 
-Everything here comes from the four examples above, plus one extra film at the end: what the skill generated, what got thrown away, and what changed on the way to the finished film. The demo videos show the first build of *Too Salty*, made with GPT Image 2.5. Its sheets, keyframes and frame strips further down come from the current GPT Image 2.6 version.
+The production archive below comes from the original H3 versions of the four main examples, plus Final Inspection: what the skill generated, what got thrown away, and what changed on the way to the finished film. The demo videos show the first build of *Too Salty*, made with GPT Image 2.5. Its sheets, keyframes and frame strips further down come from the current GPT Image 2.6 version.
 
 ### Demo videos
 
@@ -311,9 +317,9 @@ The first two frames come from separate H3 takes, and the last is the finished s
 
 ### One more film: Final Inspection
 
-A rusted 40-metre robot is due to be cut up tomorrow. Tetsu, the old mechanic who kept it running for 30 years, climbs up for one last check and shares a thermos of tea with it. 34 s, painted with GPT Image 2.6.
+A rusted 40-metre robot is due to be cut up tomorrow. Tetsu, the old mechanic who kept it running for 30 years, climbs up for one last check and shares a thermos of tea with it. 34 s, painted with GPT Image 2.6, with H3 dialogue and Happy WAN motion.
 
-https://github.com/user-attachments/assets/b91a89cc-f32b-46f3-95ac-fcf6d19f8e58
+https://github.com/user-attachments/assets/8a26e558-f794-46a4-9c86-ef57ee8d1bd7
 
 ## License
 
