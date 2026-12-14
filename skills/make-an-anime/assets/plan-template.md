@@ -2,7 +2,7 @@
 
 ## Brief and approval scope
 
-Story source, the part being produced (scene/act/episode), target length, language, aspect ratio, 24fps timeline, delivery resolution (H3 768P shots upscaled to 1080p unless stated). Proposed model call counts per model (sheets, keyframes, H3 seconds, voice lines, score seconds, SFX), pricing sources/uncertainty and retry allowance. What approval authorizes, including reference-photo uploads.
+Story source, the part being produced (scene/act/episode), target length, language, aspect ratio, 24fps timeline, delivery resolution (Happy WAN 720p / H3 768P dialogue shots upscaled to 1080p unless stated). Proposed model call counts per model (sheets, keyframes, H3 dialogue seconds, Happy WAN seconds, voice lines, score seconds, SFX), pricing sources/uncertainty and retry allowance. What approval authorizes, including reference-photo uploads.
 
 ## Creative direction
 
@@ -27,14 +27,14 @@ Locations: id, description, light, full prompt, which scenes use it.
 
 ## Scene breakdown
 
-| Run | Frames [start, end) | Beat | Shot class | Shot | Size/angle | Camera move (from → to, speed, timing) | Source (H3 / still / colour) | Speaker / audio track | Lines (at, text) | p5 (screens, titles, subtitles) | SFX | Dependencies |
+| Run | Frames [start, end) | Beat | Shot class / motion | Shot | Size/angle | Camera move (from → to, speed, timing) | Source (video / still / colour) | Speaker / audio track | Lines (at, text) | p5 (screens, titles, subtitles) | SFX | Dependencies |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 For every action shot, answer in the plan: is the character painted with the world in one take (never keyed)? If someone runs, is there one runner and a camera that travels, and what passes behind them? For two people talking far apart, use paper-cut panels. See `references/believable-motion.md`.
 
 Budget by class (quiet, talking, perspective, motion): guides, first/end frames, logo/cloth edits, retry takes and generated seconds. Name the pivotal motion shots and their review criteria; longer duration is not a substitute for a retry allowance.
 
-For every shot: the keyframe prompt and refs, the H3 prompt, the `camera:` block, seconds, audio track, and acceptance (on-model faces, camera did the directed move, mouth on the right lines, no invented text).
+For every shot: the keyframe prompt and refs, the video prompt, the `camera:` block, `motion: static|action`, selected model, seconds, audio track, and acceptance (on-model faces, camera did the directed move, mouth on the right lines, no invented text).
 
 ## Dialogue and score
 

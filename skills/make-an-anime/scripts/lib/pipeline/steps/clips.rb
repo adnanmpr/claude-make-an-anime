@@ -14,7 +14,7 @@ module Pipeline
     # seed: [x, y] a point on the character (paper key: only the part connected to it is kept), frames: how many (default all),
     # start: first frame, scale: resize factor, low: <0-255> a stricter green key for fire or glow cast on the green (default 25). RECUT=1 ONLY=<name> FORCE=1 re-cuts a downloaded H3 clip without a fal call.
     class Clips < ItemsStep
-      MODEL = Fal::Models::H3MaxImageToVideo
+      MODEL = Fal::Models::HappyWanImageToVideo
       FPS = 24
 
       def specs = @specs ||= yaml("04_clips").to_h { |clip| [clip.fetch("name"), clip] }
@@ -73,7 +73,7 @@ module Pipeline
         if ENV["RECUT"] == "1" && prev&.dig("url") && File.exist?(local = project.path("04_clip_#{name}.mp4"))
           return [local, prev.slice("endpoint", "request_id", "input", "url", "draft_id", "seed").transform_keys(&:to_sym)]
         end
-        generation = VideoGeneration.new(project: project, spec: spec.merge("audio" => !!spec["audio_at"]), client: client)
+        generation = VideoGeneration.new(project: project, spec: spec.merge("audio" => (spec["audio_at"] ? spec.fetch("audio", true) : false)), client: client)
         seconds = generation.seconds(spec.fetch("seconds", 5))
         result = if generation.completion?
           generation.generate

@@ -1,6 +1,6 @@
 # Animation, audio and effects recipes
 
-H3 is the default provider in these recipes. When the user explicitly requests Seedance, apply [Seedance's input and audio rules](seedance.md) and its 480p default; keep the same local editing and finishing workflow.
+Automatic hybrid routing uses H3 for static dialogue and Happy WAN at 720p otherwise; apply [its input and audio rules](happy-wan.md). The H3 recipes below apply to static dialogue or explicit `model: h3`. When the user explicitly requests Seedance, apply [Seedance's input and audio rules](seedance.md) and its 480p default; keep the same local editing and finishing workflow.
 
 ## Separation of work
 

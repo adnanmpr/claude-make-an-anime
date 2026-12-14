@@ -21,7 +21,7 @@ module Pipeline
     #                      repeat exactly (a running gag). Place the repeated line at the same offset inside the shot.
     # The shots are cut, concatenated and muxed with the scene soundtrack (Mix, else Music) -> final.mp4 (the Overlay plate).
     class Shots < ItemsStep
-      MODEL = Fal::Models::H3MaxImageToVideo
+      MODEL = Fal::Models::HappyWanImageToVideo
       FPS = 24
       GEN_SECONDS = 5 # default H3 length per shot (its minimum; max 15)
 
@@ -125,7 +125,7 @@ module Pipeline
           { path: items[name]["path"], frames: spec["frames"], retime: spec["retime"], keep: spec["source_frames"],
             skip: source_skip(spec), roll: spec["roll"] }
         end
-        plate = ffmpeg.concat_shots(segments, project.path("04_plate.mp4"), fps: FPS, w: 1920, h: 1080) # 768P H3 shots upscaled to the 1080p delivery
+        plate = ffmpeg.concat_shots(segments, project.path("04_plate.mp4"), fps: FPS, w: 1920, h: 1080) # 720p shots upscaled to the 1080p delivery
         { path: ffmpeg.mux(plate, project.soundtrack, project.path("final.mp4"), shortest: false), plate: plate }
       end
 

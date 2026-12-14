@@ -9,7 +9,7 @@ class SyntheticFal < Fal::Client
   def submit(endpoint, input)
     id = "fixture-#{@calls.size}"
     @calls << [endpoint, input]
-    @results[id] = endpoint.include?("image-to-video") ? {"video" => {"url" => "fixture://video"}} : {"images" => [{"url" => "fixture://image"}]}
+    @results[id] = endpoint.end_with?("-to-video") ? {"video" => {"url" => "fixture://video"}} : {"images" => [{"url" => "fixture://image"}]}
     {"request_id" => id, "status_url" => id, "response_url" => id}
   end
   def wait(*) = true
@@ -70,6 +70,7 @@ RSpec.describe "Character to animated scene pipeline", :media do
     expect(client.calls[0][1]).to include(quality: "high", reasoning_effort: "high")
     expect(client.calls[1][0]).to eq(Fal::Models::GptImage26Edit.endpoint)
     h3 = client.calls.last
+    expect(h3[0]).to eq(Fal::Models::H3MaxImageToVideo.endpoint)
     expect(h3[1]).to include(resolution: "768P", duration: 5)
     expect(h3[1][:target_audio_url]).to start_with("fixture://04_audio_")
     meta = JSON.parse(File.read(project[:clips]["items"]["sing"]["path"]))

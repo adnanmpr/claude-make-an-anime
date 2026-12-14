@@ -4,7 +4,7 @@ module Pipeline
     # (minimax/h3-max/image-to-video, project.duration seconds) with the song pinned as soundtrack, then mux
     # the clean master audio into the final deliverable. No lipsync pass (see tmp/old/).
     class Video < Step
-      MODEL = Fal::Models::H3MaxImageToVideo
+      MODEL = Fal::Models::HappyWanImageToVideo
 
       # END_KEYFRAME=0 disables pinning the last frame to the reference
       # (without it H3 drifts away from the reference style, e.g. "heals" run1's torn paper).
@@ -14,7 +14,7 @@ module Pipeline
         generation.generate(
           prompt: project.prompt("04_video"),
           image_url: ref,
-          end_image_url: (ref unless generation.seedance? || ENV["END_KEYFRAME"] == "0"),
+          end_image_url: (ref unless generation.reference? || ENV["END_KEYFRAME"] == "0"),
           audio_url: project.fetch!(:music, :url),
           duration: generation.seconds(project.duration), seed: seed
         )
@@ -43,8 +43,8 @@ module Pipeline
         sat_gap = (sats.sum / sats.size - ref["mean_saturation"]).round(3)
         requested_height = project[key].dig("input", "resolution").to_s.to_i
         requested_height = generation.seedance? ? 480 : 720 unless requested_height.positive?
-        # Seedance's nominal resolution tiers can round down a few pixels.
-        minimum_height = requested_height - (generation.seedance? ? 8 : 0)
+        # Nominal provider tiers can round down a few pixels (Happy WAN 720p returned 716px).
+        minimum_height = requested_height - ((generation.seedance? || generation.happy_wan?) ? 8 : 0)
         {
           summary: summary, contact_sheet: sheet,
           style: { ref_mono_pct: ref["mono_pct"], frame_mono_pct: monos, mean: split["mean_mono_pct"], drift: drift,

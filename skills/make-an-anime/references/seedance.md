@@ -1,6 +1,6 @@
 # Seedance 2.5 US
 
-Use Seedance only when the user explicitly requests it. Otherwise use MiniMax H3 Max at its existing 768P default. Seedance generation defaults to 480p; do not copy Fal's 720p default. Both providers use the existing Fal queue, approval, receipts, downloads and manifests.
+Use Seedance only when the user explicitly requests it. Otherwise use [automatic hybrid routing](hybrid-video.md): H3 for static dialogue, Happy WAN for other shots. Seedance generation defaults to 480p; do not copy Fal's 720p default. All providers use the existing Fal queue, approval, receipts, downloads and manifests.
 
 ## Select the provider
 
@@ -22,7 +22,7 @@ Seedance accepts 4–30 whole seconds encoded as strings. The toolkit rounds up 
 
 Fal's resolution tiers may round dimensions slightly: the verified 480p sample returned 856×478. Review checks allow eight pixels of rounding while retaining the requested tier in the manifest.
 
-For a whole scene, add `video: { model: "seedance" }` to its `scene(...)` configuration. Alternatively, use `VIDEO_MODEL=seedance` with `gen:shots`, `gen:clips` or `gen:video`. Selection precedence is per-item `model`, scene `video.model`, `VIDEO_MODEL`, then MiniMax. Resolution precedence is per-item `resolution`, scene `video.resolution`, `VIDEO_RES`, then the provider default. Use `model: minimax` (or `h3`) for an explicit H3 override.
+For a whole scene, add `video: { model: "seedance" }` to its `scene(...)` configuration. Alternatively, use `VIDEO_MODEL=seedance` with `gen:shots`, `gen:clips` or `gen:video`. Selection precedence is per-item `model`, scene `video.model`, `VIDEO_MODEL`, then automatic hybrid routing. Resolution precedence is per-item `resolution`, scene `video.resolution`, `VIDEO_RES`, then the provider default. Use `model: minimax` (or `h3`) for an explicit H3 override.
 
 Cached paid takes keep the existing reuse behavior. After editing provider/settings, use `ONLY=breeze FORCE=1` to replace an existing take. The previous take is archived; identical inputs resume the existing queue receipt instead of charging again.
 

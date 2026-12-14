@@ -82,7 +82,7 @@ RSpec.describe "Bundled examples" do
       out, err, status = Open3.capture3(env, RbConfig.ruby, "spec/support/example_driver.rb", chdir: project)
       expect(status.success?).to be(true), "#{out}\n#{err}"
       summary = JSON.parse(out.lines.last)
-      expect(summary["calls"].keys.grep(/image-to-video/).sum { summary["calls"][_1] }).to eq(5) # the title is a free colour frame
+      expect(summary["calls"].keys.grep(/-to-video/).sum { summary["calls"][_1] }).to eq(5) # the title is a free colour frame
 
       final = File.join(project, "output", "lab-s01", "final_overlay.mp4")
       expect(ff.summary(final)[:duration]).to be_within(0.06).of(14.0)

@@ -10,7 +10,7 @@ class SyntheticAnimeFal < Fal::Client
     id = "fixture-#{@calls.size}"
     @calls << [endpoint, input]
     @results[id] = case endpoint
-                   when /image-to-video/ then { "video" => { "url" => "fixture://video" } }
+                   when /-to-video/ then { "video" => { "url" => "fixture://video" } }
                    when /tts/ then { "audio" => { "url" => "fixture://voice" },
                                      "timestamps" => [{ "text" => "hello", "start" => 0.1, "end" => 0.5 }, { "text" => "there", "start" => 0.6, "end" => 1.0 }] }
                    when /music/ then { "audio" => { "url" => "fixture://music" } }

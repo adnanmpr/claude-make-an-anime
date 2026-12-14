@@ -69,7 +69,7 @@ Claude reads the story, writes a production plan (cast, voices, shot list, every
 
 Reference photos are optional: original characters are designed from text. Use photos of real people only with their consent.
 
-MiniMax H3 remains the default video model. Ask explicitly for **Seedance** to use Seedance 2.5 US, defaulting to **480p** unless you specify another resolution. It supports image-to-video, reference-to-video and optional draft completion at 1080p. See [Seedance settings and drafts](skills/make-an-anime/references/seedance.md).
+Video selection defaults to **auto**: **MiniMax H3 Max at 768P for static dialogue**, and **Happy WAN at 720p for everything else**. Named mouth tracks (`audio: <character>`) default to static dialogue; mark substantial character movement with `motion: action` to use Happy WAN. Camera movement alone does not make a talking shot action. Explicit per-shot `model` overrides are preserved. See [hybrid routing](skills/make-an-anime/references/hybrid-video.md). Seedance remains an explicit option at 480p; see [Seedance settings](skills/make-an-anime/references/seedance.md).
 
 ## How a scene is made
 
@@ -80,7 +80,7 @@ Each stage reads prompts from `prompts/<run>/` and writes to `output/<run>/`, so
 1. **Character and location sheets.** A style bible (`config/style.md`) guides the image prompts, so the whole cast shares one look. GPT Image 2.6 draws a sheet for each character and location, and those sheets become the references for everything after.
 2. **Voices and score.** Each character gets one ElevenLabs voice in `config/cast.yml`. Voices come before animation because line lengths decide shot lengths. ElevenLabs Music then composes one score, and `gen:mix` ducks it under the voices.
 3. **Keyframes.** GPT Image 2.6 paints the first frame of each shot from the sheets.
-4. **Shots.** MiniMax H3 animates each keyframe as one continuous take, with the camera move written into the prompt and the speaker's voice as target audio so the mouth follows the line. Held stills and colour inserts cost nothing. Existing takes can be reused across scenes with `from_take`. For moments that need exact placement, [layered scenes](skills/make-an-anime/references/layered-scenes.md) composite green-screen sprites over a painted plate.
+4. **Shots.** Static dialogue uses H3 with the speaker’s target audio; action and other shots use Happy WAN. Both receive the original camera direction. Review mouth timing before accepting a take. Held stills and colour inserts cost nothing. Existing takes can be reused across scenes with `from_take`. For moments that need exact placement, [layered scenes](skills/make-an-anime/references/layered-scenes.md) composite green-screen sprites over a painted plate.
 5. **Overlay.** A p5 script (`05_overlay.js`) draws titles, subtitles, fades and any composite work.
 6. **Sound.** `sfx:gen` creates sound effects with ElevenLabs Sound Effects v3, and `sfx:mix` places them from a cue list and levels them against the mix.
 7. **Finish.** `vfx:render` adds grain, glow or impact effects with Swift Core Image, on frame-accurate cues. The optional `vfx:bake` pass preserves the plain picture so repeating the finish does not accumulate effects.

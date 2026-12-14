@@ -9,9 +9,9 @@ RSpec.describe "Seedance routing and contracts", :core do
     Pipeline::VideoGeneration.new(project: project, spec: spec, client: client)
   end
 
-  it "keeps H3 and 768P when no provider is selected" do
+  it "keeps H3 and 768P when explicitly selected" do
     expect(client).to receive(:run).with("minimax/h3-max/image-to-video", hash_including(resolution: "768P", duration: 2.5, target_audio_url: "audio", seed: 12)).and_return(["h3", output])
-    generation.generate(prompt: "move", image_url: "image", duration: 2.5, audio_url: "audio", seed: 12)
+    generation("model" => "h3").generate(prompt: "move", image_url: "image", duration: 2.5, audio_url: "audio", seed: 12)
   end
 
   it "uses 480p Seedance, whole string seconds and no H3-only inputs" do

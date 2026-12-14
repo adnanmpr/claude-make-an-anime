@@ -87,11 +87,12 @@ RSpec.describe "Anime scene pipeline", :media do
     expect(@refit).to eq([true, "local:#{music}", false])
     kf = client.calls.find { |e, _| e == Fal::Models::GptImage26Edit.endpoint }
     expect(kf[1][:prompt]).to eq("Clean cel-shaded TV anime. Kid in bed")
-    h3 = client.calls.select { |e, _| e.include?("image-to-video") }
+    h3 = client.calls.select { |e, _| e.end_with?("-to-video") }
     expect(h3.size).to eq(1) # still and colour shots make no model call, also when rebuilt after a spec change
     expect(@local).to eq([36, 12])
+    expect(h3.first[0]).to eq(Fal::Models::H3MaxImageToVideo.endpoint)
     expect(h3.first[1]).to include(resolution: "768P", duration: 2.0)
-    expect(h3.first[1][:prompt]).to end_with("Camera: move: slow dolly-in; from: medium shot; to: medium close-up; timing: 0-2s, ease-out")
+    expect(h3.first[1][:prompt]).to include("Camera: move: slow dolly-in; from: medium shot; to: medium close-up; timing: 0-2s, ease-out")
     expect(h3.first[1][:prompt]).to start_with("Clean cel-shaded TV anime. The kid")
     expect(client.uploads.last).to end_with("04_voice_talk.wav")
     final = ff.summary(project[:shots]["path"])

@@ -2,7 +2,7 @@
 
 **Do not use this for action.** A keyed fighter has no ground contact, no shared light and no shared camera, so a run, a punch or a fall looks ridiculous, and `gen:clips` refuses it. Read [believable-motion.md](believable-motion.md) first.
 
-Painted full-frame H3 shots are the default: they are one pass, and light, depth and contact come free. For two people talking far apart, painted panels with a paper cut are better than this recipe. Layers are the last resort, for someone who stays still and must act exactly on cue, cropped by the frame so no feet show.
+Painted full-frame shots are the default (H3 for static dialogue, Happy WAN otherwise): they are one pass, and light, depth and contact come free. For two people talking far apart, painted panels with a paper cut are better than this recipe. Layers are the last resort, for someone who stays still and must act exactly on cue, cropped by the frame so no feet show.
 
 No bundled example keys a performance. `examples/03-riverbank-bout` first opened on keyed sprites, and review rejected them as green screen: its painted panels (`key: none`) are the pattern to copy. `spec/pipeline_spec.rb` exercises the keying itself.
 

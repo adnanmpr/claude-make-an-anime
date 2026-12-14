@@ -2,7 +2,7 @@
 
 ## Behavior
 
-MiniMax H3 remains the default at 768P. Seedance 2.5 US is an explicit selection and defaults to 480p. Native Seedance requests are rounded up to whole seconds with a four-second minimum and a 30-second maximum; the edit keeps its requested frame count. Draft completion is explicitly selected and only supports 1080p.
+Automatic routing uses H3 at 768P for static dialogue and Happy WAN at 720p for other shots; explicit model selections are preserved. Seedance 2.5 US is an explicit selection and defaults to 480p. Native Seedance requests are rounded up to whole seconds with a four-second minimum and a 30-second maximum; the edit keeps its requested frame count. Draft completion is explicitly selected and only supports 1080p.
 
 See the maintained [usage reference](../skills/make-an-anime/references/seedance.md) for YAML, scene/environment precedence, reference audio, drafts and commands.
 
@@ -15,7 +15,7 @@ See the maintained [usage reference](../skills/make-an-anime/references/seedance
 
 ## Validation status — 2026-11-08
 
-The three current Fal OpenAPI schemas were fetched and inspected. Core regressions cover default H3 behavior, explicit provider/resolution selection, string durations, reference audio mapping, rejected unsupported combinations, completion payloads, single-video routing and standalone completion receipts. The media regression assembles a simulated four-second Seedance source into an exact three-second, 72-frame edit.
+The three current Fal OpenAPI schemas were fetched and inspected. Core regressions cover explicit H3 behavior, explicit provider/resolution selection, string durations, reference audio mapping, rejected unsupported combinations, completion payloads, single-video routing and standalone completion receipts. The media regression assembles a simulated four-second Seedance source into an exact three-second, 72-frame edit.
 
 The full offline suite passed: **111 examples, 0 failures**, including real FFmpeg, Python, p5 and Swift checks. After the live result exposed dimension rounding, the focused core suite passed **67 examples, 0 failures**, including the added rounding regression. Logs are `work/seedance-test.log` and `work/seedance-core-test.log`. Markdown reference checks and `git diff --check` also pass.
 

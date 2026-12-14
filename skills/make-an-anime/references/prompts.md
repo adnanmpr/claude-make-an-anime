@@ -49,6 +49,10 @@ Name versions, never overwrite: a rejected sheet stays in its run for comparison
 
 For a shot that continues the previous one, set `base:` to that keyframe and change one thing. Generate an `end_image` only when the end pose matters (a head turn that must finish facing camera); otherwise let H3 resolve the action.
 
+## Default shots: automatic hybrid routing
+
+Use H3 at 768P for static dialogue and Happy WAN at 720p for other shots; mark moving performances `motion: action`. See [happy-wan.md](happy-wan.md) for duration, reference audio and pinned-frame rules. The camera and acting guidance below applies to all video providers. The H3-specific parameters below apply to automatic static dialogue or `model: h3`.
+
 ## H3 shots: MiniMax H3 Max
 
 `Fal::Models::H3MaxImageToVideo`, `minimax/h3-max/image-to-video`, **768P by default** (H3 offers 480P/768P/1080P; there is no 720P), prompt expansion disabled. `VIDEO_RES=1080P` refines a hero shot. Duration is the shot length (fractional seconds allowed, 0.92–15 s, at least 2 s with target audio; H3 may add up to ~0.7 s). The plate is upscaled to 1920×1080.

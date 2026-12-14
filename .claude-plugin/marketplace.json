@@ -6,7 +6,7 @@
     {
       "name": "make-an-anime",
       "source": "./",
-      "description": "Create anime, from a 12-second scene to a full episode, with character sheets, H3 shots, green-screen composites, ElevenLabs voices and scores, p5 graphics and Swift VFX."
+      "description": "Create anime, from a 12-second scene to a full episode, with character sheets, H3 dialogue and Happy WAN action shots, green-screen composites, ElevenLabs voices and scores, p5 graphics and Swift VFX."
     }
   ]
 }
