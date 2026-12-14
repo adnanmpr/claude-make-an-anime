@@ -1,4 +1,4 @@
-# Make an Anime
+# Make an Anime - Claude Code Plugin
 
 A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX. It works at any length, from a 12-second scene to a full episode.
 
