@@ -2,6 +2,8 @@
 
 A Claude Code plugin that turns a story into a finished anime: character sheets, camera-directed shots, voices, a score, titles, subtitles, sound effects and finishing VFX. It combines MiniMax H3 Max for static dialogue with Alibaba Happy WAN for action and other footage, both through Fal. It works at any length, from a 12-second scene to a full episode.
 
+**Happy WAN remains the default for action and other motion.** Kling 4.5 Preview is an optional workflow: generate 480p drafts, review them, then use Kling's native `draft-to-video` endpoint for the approved clips. Static dialogue still uses MiniMax H3 Max.
+
 <img src="https://github.com/user-attachments/assets/64abaa31-71bf-4c0e-ae8e-99db67edc366" alt="Four frames, one from each example: two friends by a vending machine, a scientist and his assistant in a lab, a Muay Thai fighter against a karate fighter at sunset, and a grandmother and granddaughter in an omelette shop" width="100%">
 
 ## Examples
@@ -39,6 +41,14 @@ The toolkit also works at full length: it was first used for a narrated anime do
 A graduate student waits for a flask to turn blue, then races across the lab to show her sceptical professor. This compact English-language example also combines H3 dialogue with Happy WAN motion.
 
 https://github.com/user-attachments/assets/0c04eed7-9771-4d35-a56e-9992931920dd
+
+### Kling 4.5 showcase: One Round at the River, 17 s
+
+An alternative version of the riverbank fight: four action clips generated as Kling 4.5 Preview 480p drafts, then converted using **`kling/v4.5-preview/draft-to-video`**. MiniMax H3 Max animates the dialogue with the original voices. The original music, effects, subtitles and 17-second edit are retained.
+
+[![One Round at the River with Kling 4.5 action and MiniMax dialogue](docs/showcase/kling-4.5/river-poster.jpg)](docs/showcase/kling-4.5/README.md)
+
+[Workflow and conversion provenance](docs/showcase/kling-4.5/README.md). The finished video is kept outside Git history.
 
 ## Installation
 
@@ -110,6 +120,23 @@ In `04_shots.yml`, a named `audio:` track identifies dialogue. Mark substantial 
 Use `model: h3` or `model: happy-wan` to override a particular shot. A full soundtrack (`audio: true`) alone does not identify dialogue; add `dialogue: true` for a static speaking performance. Happy WAN generation durations round up to whole seconds, and the local edit trims them to the requested frame count.
 
 Existing cached takes stay reusable when model settings change. To deliberately replace a take, use `ONLY=<shot> FORCE=1` with `gen:shots`. See [hybrid routing](skills/make-an-anime/references/hybrid-video.md) and [Happy WAN settings](skills/make-an-anime/references/happy-wan.md) for selection precedence, reference inputs and resolution overrides. Seedance remains an explicit option at 480p; see [Seedance settings](skills/make-an-anime/references/seedance.md).
+
+### Optional Kling 4.5 draft workflow
+
+Select `model: kling` on the action shots you want to preview; leave dialogue and other shots on `model: auto` to retain the H3/Happy WAN defaults. Kling defaults to native 480p draft generation. It does not accept reference audio, so use H3 for dialogue that needs the recorded voice.
+
+From an initialized project with an approved production plan:
+
+```sh
+# action.json contains prompt, start_image_url and duration (3–45 seconds).
+ruby mv.rb 'kling:draft[action.json,output/action-480p.mp4]'
+
+# Watch the draft, then record the user's actual Yes or No for that footage.
+NOTE='User: yes to the action draft' ruby mv.rb 'kling:review[output/action-480p.mp4.json,yes]'
+ruby mv.rb 'kling:complete[output/action-480p.mp4.json,output/action-1080p.mp4]'
+```
+
+`kling:complete` sends the saved **`draft_id`** to **`kling/v4.5-preview/draft-to-video`**. It preserves the preview and refuses missing approval, a No, changed footage/receipts or an expired ID. Check the actual returned expiry: the schema permits up to 14 days, but live previews have returned only one hour. Expired IDs require new drafts and authorization; an external upscaler is a different workflow. See [Kling settings and review](skills/make-an-anime/references/kling.md) for inputs, timeline integration and the live showcase.
 
 ## How a scene is made
 

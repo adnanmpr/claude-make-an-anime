@@ -1,4 +1,5 @@
-# Renders, working projects and everything generated stay out of the repo
+# Working renders stay local; showcase posters and provenance are tracked.
+docs/showcase/**/*.mp4
 work/
 samples/
 **/node_modules/

@@ -8,12 +8,13 @@ module Pipeline
       @spec = project.generation.fetch(:video, {}).transform_keys(&:to_s).merge(spec)
       @client = client
       selection = @spec.fetch("model") { ENV.fetch("VIDEO_MODEL", "auto") }
-      raise ArgumentError, "video model must be auto, happy-wan, minimax, h3 or seedance" unless %w[auto happy-wan happy_wan minimax h3 seedance].include?(selection)
+      raise ArgumentError, "video model must be auto, happy-wan, minimax, h3, seedance or kling" unless %w[auto happy-wan happy_wan minimax h3 seedance kling].include?(selection)
       raise ArgumentError, "motion must be static or action" if @spec.key?("motion") && !%w[static action].include?(@spec["motion"])
       raise ArgumentError, "dialogue must be true or false" if @spec.key?("dialogue") && ![true, false].include?(@spec["dialogue"])
       @automatic = selection == "auto"
       @provider = @automatic ? (static_dialogue? ? "h3" : "happy-wan") : selection
-      raise ArgumentError, "Seedance options require model: seedance" if !seedance? && (%w[draft draft_id task codec bitrate_mode end_user_id].any? { |k| @spec.key?(k) })
+      raise ArgumentError, "Seedance options require model: seedance" if !seedance? && (%w[draft task codec bitrate_mode end_user_id].any? { |k| @spec.key?(k) })
+      raise ArgumentError, "draft_id requires model: seedance or kling" if @spec.key?("draft_id") && !seedance? && !kling?
       if seedance? && %w[reference_image_urls reference_video_urls reference_audio_urls].any? { |k| @spec.key?(k) }
         raise ArgumentError, "Seedance uses image_urls, video_urls and audio_urls"
       end
@@ -31,9 +32,11 @@ module Pipeline
 
     def happy_wan? = %w[happy-wan happy_wan].include?(@provider)
     def seedance? = @provider == "seedance"
-    def completion? = seedance? && !!spec["draft_id"]
+    def kling? = @provider == "kling"
+    def completion? = (seedance? || kling?) && !!spec["draft_id"]
     def reference? = (seedance? || happy_wan?) && (spec["mode"] == "reference" || spec["audio"] || %w[image_urls video_urls audio_urls reference_image_urls reference_video_urls reference_audio_urls].any? { |k| spec.key?(k) })
     def seconds(value)
+      return Fal::Models::KlingImageToVideo.duration(value) if kling?
       return Fal::Models::HappyWanImageToVideo.duration(value) if happy_wan?
       return value unless seedance?
       raise ArgumentError, "Seedance timeline shots need numeric seconds, not auto" if value == "auto"
@@ -41,6 +44,7 @@ module Pipeline
     end
 
     def model
+      return completion? ? Fal::Models::KlingDraftToVideo : Fal::Models::KlingImageToVideo if kling?
       return reference? ? Fal::Models::HappyWanReferenceToVideo : Fal::Models::HappyWanImageToVideo if happy_wan?
       return Fal::Models::H3MaxImageToVideo unless seedance?
       return Fal::Models::SeedanceDraftComplete if completion?
@@ -55,6 +59,11 @@ module Pipeline
       resolution = spec.fetch("resolution") { ENV.fetch("VIDEO_RES", model::DEFAULT_RES) }
       if happy_wan?
         return generate_happy_wan(adapter, prompt, image_url, end_image_url, audio_url, duration, seed, resolution)
+      end
+      if kling?
+        raise ArgumentError, "Kling image-to-video has no reference audio or seed input" if audio_url || seed
+        return adapter.animate(prompt: prompt, start_image_url: image_url, end_image_url: end_image_url,
+          duration: duration, resolution: resolution, **spec.slice("enable_safety_checker").transform_keys(&:to_sym))
       end
       unless seedance?
         resolution = resolution.to_s.upcase
@@ -81,9 +90,10 @@ module Pipeline
       end
     end
 
-    def metadata(result)
-      { endpoint: model.endpoint, request_id: result.request_id, input: result.input,
-        draft_id: result.output["draft_id"], seed: result.output["seed"] }.compact
+    def metadata(result, path: nil)
+      receipt = Workflow::KlingDrafts.new.save_receipt(result, model.endpoint, path) if kling? && path && !completion?
+      { endpoint: model.endpoint, request_id: result.request_id, input: result.input, draft_receipt: receipt,
+        draft_id: result.output["draft_id"], draft_expires_at: result.output["draft_expires_at"], seed: result.output["seed"] }.compact
     end
 
     private

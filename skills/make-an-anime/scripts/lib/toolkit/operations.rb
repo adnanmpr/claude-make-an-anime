@@ -7,6 +7,7 @@ require_relative "../pipeline/reference_importer"
 require_relative "fonts"
 require_relative "anime_review"
 require_relative "episode"
+require_relative "kling"
 module Toolkit
   class Operations
     TASKS = {
@@ -17,6 +18,9 @@ module Toolkit
       "openapi:fetch" => "Fetch current Fal input schemas (no generation)",
       "openapi:summary" => "Print saved Fal schema summaries",
       "seedance:complete" => "Complete a saved Seedance draft at 1080p: [input.json,out.mp4] (paid)",
+      "kling:draft" => "Generate a Kling 480p draft: [input.json,out.mp4] (paid)",
+      "kling:review" => "Record a user's Yes/No for one draft: [out.mp4.json,yes|no], NOTE='user wording' (local)",
+      "kling:complete" => "Convert a Yes-approved Kling draft to 1080p: [out.mp4.json,full.mp4] (paid)",
       "plan:approve" => "Record actual user approval: NOTE='approved wording'",
       "audio:seams" => "Report abrupt audio: every scene join in a film and the score joints inside scenes: [film,episode] (local)",
       "work:next" => "Allocate/resume next dependency-ready wave; SIZE=2/3..4/4..8/6..10",
@@ -97,6 +101,9 @@ module Toolkit
       when "fonts:copy" then required(a, 1); emit Fonts.new.copy(a[0])
       when "openapi:fetch" then endpoints.each { |id| Fal::OpenAPI.fetch(id); warn "fetched #{id}" }
       when "openapi:summary" then endpoints.each { |id| puts Fal::OpenAPI.load(id).summary if File.file?(Fal::OpenAPI.spec_path(id)) }
+      when "kling:draft" then required(a, 2); emit Kling.new.draft(a[0], a[1])
+      when "kling:review" then required(a, 2); emit Workflow::KlingDrafts.new.decide!(a[0], a[1], note: ENV["NOTE"])
+      when "kling:complete" then required(a, 2); emit Kling.new.complete(a[0], a[1])
       when "seedance:complete"
         required(a, 2)
         input = JSON.parse(File.read(a[0]), symbolize_names: true)

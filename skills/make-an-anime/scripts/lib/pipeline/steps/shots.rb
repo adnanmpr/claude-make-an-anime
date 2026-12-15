@@ -108,7 +108,8 @@ module Pipeline
           )
         end
         url = result.output.fetch("video")["url"]
-        generation.metadata(result).merge(url: url, path: download(url, "04_shot_#{name}.mp4"))
+        path = download(url, "04_shot_#{name}.mp4")
+        generation.metadata(result, path: path).merge(url: url, path: path)
       end
 
       # The H3 prompt: the shot prompt ({{STYLE}} expanded), then the camera direction as its own paragraph.

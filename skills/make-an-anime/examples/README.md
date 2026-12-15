@@ -19,5 +19,7 @@ model, how a shot pins its frames and audio, how a timing problem was found and 
 | `03-riverbank-bout` | A fight: paper-cut panels instead of green screen, one tracked runner, contact in short retimed cuts, rejected sheets kept. |
 | `04-too-salty` | A longer scene: a voice test, a reused take, held stills, handwriting in a keyframe, music gaps for a silence. |
 
+The [Kling 4.5 variant of the riverbank fight](03-riverbank-bout/kling.md) demonstrates the optional 480p draft → native `draft-to-video` workflow while retaining MiniMax dialogue. The default examples and automatic H3/Happy WAN routing remain unchanged.
+
 `init --example NAME` copies an example in order to study or re-render that example. For the user's own anime, start
 with `init --story`.

@@ -15,7 +15,7 @@ module Pipeline
           prompt: project.prompt("04_video"),
           image_url: ref,
           end_image_url: (ref unless generation.reference? || ENV["END_KEYFRAME"] == "0"),
-          audio_url: project.fetch!(:music, :url),
+          audio_url: (project.fetch!(:music, :url) unless generation.kling?),
           duration: generation.seconds(project.duration), seed: seed
         )
       end
@@ -23,7 +23,7 @@ module Pipeline
       def materialize(result)
         video = result.output.fetch("video")
         raw = download(video["url"], "04_video_raw.mp4")
-        generation.metadata(result).merge(
+        generation.metadata(result, path: raw).merge(
           url: video["url"], raw_path: raw, path: ffmpeg.mux(raw, project[:music]["path"], project.path("final.mp4")),
           source: source, expanded_prompt: result.output["expanded_prompt"], timings: result.output["timings"]
         )

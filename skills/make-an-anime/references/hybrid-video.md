@@ -31,3 +31,5 @@ Precedence: item `model`, scene `video.model`, `VIDEO_MODEL`, then auto. Explici
 Resolution defaults follow the chosen provider. In automatic mode, a shared 720p setting maps to H3's 768P tier (H3 has no 720P); Happy WAN receives 720p. 480p and 1080p map to the provider's casing. Explicit H3+720p remains unsupported. Keep a dialogue take within H3's duration limits; split long dialogue rather than silently changing its provider.
 
 Existing cached takes are preserved. Changing model/motion metadata does not silently purchase replacement takes. Deliberately regenerate selected items with `ONLY=<names> FORCE=1`, or reuse accepted existing takes with recorded provenance. The manifest records the actual selected endpoint and input.
+
+Kling 4.5 Preview is an opt-in alternative for action via `model: kling`; automatic routing continues to choose Happy WAN for those shots and H3 for static dialogue. Kling uses native 480p drafts followed by an approved `draft_id` conversion through `kling/v4.5-preview/draft-to-video`. Keep dialogue on `auto` or `h3`, since Kling's image-to-video endpoint does not accept reference audio. See [Kling's draft workflow](kling.md).
