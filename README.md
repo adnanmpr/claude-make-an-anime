@@ -46,9 +46,9 @@ https://github.com/user-attachments/assets/0c04eed7-9771-4d35-a56e-9992931920dd
 
 An alternative version of the riverbank fight: four action clips generated as Kling 4.5 Preview 480p drafts, then converted using **`kling/v4.5-preview/draft-to-video`**. MiniMax H3 Max animates the dialogue with the original voices. The original music, effects, subtitles and 17-second edit are retained.
 
-[![One Round at the River with Kling 4.5 action and MiniMax dialogue](docs/showcase/kling-4.5/river-poster.jpg)](docs/showcase/kling-4.5/README.md)
+https://github.com/user-attachments/assets/e8216997-765e-453f-8fdd-7c1aa60182a3
 
-[Workflow and conversion provenance](docs/showcase/kling-4.5/README.md). The finished video is kept outside Git history.
+[Workflow and conversion provenance](docs/showcase/kling-4.5/README.md). The 1080p video is hosted as a GitHub attachment, outside Git history.
 
 ## Installation
 

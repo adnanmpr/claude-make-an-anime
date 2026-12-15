@@ -62,4 +62,4 @@ On 2026-12-15, four fresh action drafts for [One Round at the River](../examples
 
 The provider's native 1080p tier returned 1888×1072 video at 24fps; the final film conforms those clips to 1920×1080 alongside MiniMax dialogue. The delivered film is 410 frames / 17.083 seconds and keeps the original AAC soundtrack byte-for-byte. Draft durations were 3, 5, 3 and 3 seconds; nominal rates checked on that date were $0.049/second for drafts and $0.197/second for native completion, about $3.44 combined. Recheck prices before new paid work.
 
-The public showcase contains a poster and sanitized provenance; the final MP4 is kept outside Git history. Project-local raw drafts, receipts, expiring IDs and approval records remain production artifacts rather than reusable credentials or inputs.
+The public showcase contains the hosted video, a poster and sanitized provenance; the final MP4 is a GitHub attachment kept outside Git history. Project-local raw drafts, receipts, expiring IDs and approval records remain production artifacts rather than reusable credentials or inputs.

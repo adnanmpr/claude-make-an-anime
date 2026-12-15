@@ -2,7 +2,9 @@
 
 ![The riverbank fight](river-poster.jpg)
 
-The finished film is 1920×1080, 24fps, 17.083 seconds, 22.83 MiB, with Japanese voices and English subtitles. The MP4 is retained as a local production artifact and excluded from Git history; this showcase retains its poster and provenance.
+https://github.com/user-attachments/assets/e8216997-765e-453f-8fdd-7c1aa60182a3
+
+The finished film is 1920×1080, 24fps, 17.083 seconds, 22.83 MiB, with Japanese voices and English subtitles. The MP4 is hosted as a GitHub attachment and excluded from Git history; this showcase retains its poster and provenance.
 
 This variant demonstrates the optional Kling workflow. **Happy WAN remains the default for action and other footage**, with MiniMax H3 Max for static dialogue.
 
