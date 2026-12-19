@@ -36,6 +36,15 @@ RSpec.describe "Automatic hybrid video routing", :core do
     expect(generation('audio' => 'mei', 'model' => 'seedance').model).to eq(Fal::Models::SeedanceReferenceToVideo)
   end
 
+  it 'keeps Kling opt-in without changing the Happy WAN and H3 defaults' do
+    expect(generation('model' => 'kling', 'motion' => 'action').model).to eq(Fal::Models::KlingImageToVideo)
+    expect(generation.model).to eq(Fal::Models::HappyWanImageToVideo)
+    expect(generation('audio' => 'mei').model).to eq(Fal::Models::H3MaxImageToVideo)
+    allow(project).to receive(:generation).and_return(video: { model: 'kling' })
+    expect(generation('model' => 'auto', 'motion' => 'action').model).to eq(Fal::Models::HappyWanImageToVideo)
+    expect(generation('model' => 'auto', 'audio' => 'mei').model).to eq(Fal::Models::H3MaxImageToVideo)
+  end
+
   it 'maps the shared 720p tier to H3 768P only in automatic mode' do
     ENV['VIDEO_RES'] = '720p'
     expect(client).to receive(:run).with(Fal::Models::H3MaxImageToVideo.endpoint, hash_including(resolution: '768P')).and_return(['h3', output])

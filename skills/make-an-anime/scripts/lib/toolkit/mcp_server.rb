@@ -10,7 +10,7 @@ module Toolkit
   # editing, and recording the user's approval stay in the ordinary Ruby CLI.
   class CredentialTasks
     TASKS = %w[doctor audio:transcribe media:stems media:upload sfx:gen
-      pipeline:all adopt seedance:complete gen:ref_base gen:ref_torn gen:keyframes gen:video
+      pipeline:all adopt seedance:complete kling:draft kling:complete gen:ref_base gen:ref_torn gen:keyframes gen:video
       gen:shots gen:clips gen:music gen:dialogue gen:mix gen:overlay review:music review:dialogue review:likeness review:camera review:believable dialogue:timeline scene:new episode:preview].freeze
     OPTIONS = %w[RUN ONLY FORCE RECUT NEW_REQUEST VIDEO_RES VIDEO_MODEL SFX VFX REFRESH_UPLOAD].freeze
     OUTPUT_LIMIT = 20_000

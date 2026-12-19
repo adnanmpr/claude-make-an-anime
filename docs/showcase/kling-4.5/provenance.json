@@ -1,0 +1,161 @@
+{
+  "title": "One Round at the River — Kling 4.5 Preview + MiniMax H3 Max",
+  "generated_on": "2026-12-15",
+  "file": "one-round-at-the-river-1080p.mp4",
+  "artifact_storage": "GitHub user attachment; MP4 excluded from Git history",
+  "url": "https://github.com/user-attachments/assets/e8216997-765e-453f-8fdd-7c1aa60182a3",
+  "sha256": "ac8487bf570742f8da453414f1a40347c59e375cf547e12572a87c4046a4dc89",
+  "media": {
+    "duration": 17.083,
+    "size_mb": 22.83,
+    "video": {
+      "codec": "h264",
+      "w": 1920,
+      "h": 1080,
+      "fps": 24.0,
+      "frames": 410
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 2
+    }
+  },
+  "draft_endpoint": "kling/v4.5-preview/image-to-video",
+  "completion_endpoint": "kling/v4.5-preview/draft-to-video",
+  "dialogue_endpoint": "minimax/h3-max/image-to-video",
+  "audio_packets_identical": true,
+  "original_audio_packet_sha256": "c9b4dc5ce3158ae35b52419db356af2e22d5a5831e7da40d52e3c87671ede8a9",
+  "authorization_basis": "User explicitly authorized fresh action drafts and native conversion; MiniMax dialogue reused.",
+  "actions": [
+    {
+      "name": "charge",
+      "draft_request_id": "01a277b3-c9ae-7961-a33c-edca6390df84",
+      "draft_sha256": "af9b14bdb85ec1b90412718fc9fd801e040d4db9481d12f69630c153faca7303",
+      "completion_endpoint": "kling/v4.5-preview/draft-to-video",
+      "completion_request_id": "01a277b5-5679-7d82-a488-7cb7b614a8cc",
+      "full_media": {
+        "duration": 3.042,
+        "size_mb": 8.31,
+        "video": {
+          "codec": "h264",
+          "w": 1888,
+          "h": 1072,
+          "fps": 24.0,
+          "frames": 73
+        },
+        "audio": {
+          "codec": "aac",
+          "rate": 44100,
+          "channels": 2
+        }
+      },
+      "full_sha256": "ef5150d6969c638de07c4bbecd9556714d45ed75e6f93f0646aadcf969cfe036",
+      "draft_id_sha256": "ecfa80654a930fdae3751eaeea52590eb78068777a6b3acd154e1f8d92805d3b",
+      "edit": {
+        "frames": 36,
+        "start_frame": 120,
+        "duration": 3,
+        "retime": true,
+        "keep": 60
+      }
+    },
+    {
+      "name": "exchange",
+      "draft_request_id": "01a277b3-c9a3-7b10-b20b-2bc9337d5df8",
+      "draft_sha256": "7d25fc64b19075ac5edae5b0b16bf7191f8e7354711c7756cc8a262a56ea1349",
+      "completion_endpoint": "kling/v4.5-preview/draft-to-video",
+      "completion_request_id": "01a277b5-5683-7593-b8c6-d84f77308e76",
+      "full_media": {
+        "duration": 5.042,
+        "size_mb": 13.03,
+        "video": {
+          "codec": "h264",
+          "w": 1888,
+          "h": 1072,
+          "fps": 24.0,
+          "frames": 121
+        },
+        "audio": {
+          "codec": "aac",
+          "rate": 44100,
+          "channels": 2
+        }
+      },
+      "full_sha256": "c49d379eda8df98b488a70f148f5d19837f944e85e3a767b09d433cb4af5a7c3",
+      "draft_id_sha256": "e5ad53ec517ca8fb30646b6b2114af4a6e28f11355612ba1955281abc99d3315",
+      "edit": {
+        "frames": 84,
+        "start_frame": 156,
+        "duration": 5,
+        "retime": true,
+        "keep": 108
+      }
+    },
+    {
+      "name": "finish",
+      "draft_request_id": "01a277b4-fa13-7f01-a699-f51f8809bfdb",
+      "draft_sha256": "0dea6f1adf1279844c15effef3fb0b43cf976d1462ed4be548bb11e2d13c48fd",
+      "completion_endpoint": "kling/v4.5-preview/draft-to-video",
+      "completion_request_id": "01a277b6-a157-7501-9378-5d6683e34466",
+      "full_media": {
+        "duration": 3.042,
+        "size_mb": 7.72,
+        "video": {
+          "codec": "h264",
+          "w": 1888,
+          "h": 1072,
+          "fps": 24.0,
+          "frames": 73
+        },
+        "audio": {
+          "codec": "aac",
+          "rate": 44100,
+          "channels": 2
+        }
+      },
+      "full_sha256": "3a14d4d9a63c70aa0242f62a753f121c6de3bda4b198c9ad76a19274d3b6682c",
+      "draft_id_sha256": "6e76bb5fc1c20ade7977074e8912d09ef3c3c804510c64055fb6bc02ace3e5c9",
+      "edit": {
+        "frames": 14,
+        "start_frame": 240,
+        "duration": 3,
+        "retime": false,
+        "keep": null,
+        "skip_frames": 12
+      }
+    },
+    {
+      "name": "fall",
+      "draft_request_id": "01a277b5-1757-7b61-9a6f-78c285225757",
+      "draft_sha256": "70287b7a4bf9afa2d2e618e66e90d169e821ff1de0a62b25fd487d1861667632",
+      "completion_endpoint": "kling/v4.5-preview/draft-to-video",
+      "completion_request_id": "01a277b6-a162-7482-bfb1-25ed54f116fc",
+      "full_media": {
+        "duration": 3.042,
+        "size_mb": 7.12,
+        "video": {
+          "codec": "h264",
+          "w": 1888,
+          "h": 1072,
+          "fps": 24.0,
+          "frames": 73
+        },
+        "audio": {
+          "codec": "aac",
+          "rate": 44100,
+          "channels": 2
+        }
+      },
+      "full_sha256": "575cdc76579851684fcf432dd1f47676da78218b699a85553d68d1561cc5e5b1",
+      "draft_id_sha256": "c439d6798173999aa4092629ab2e6d212dd3e6c5ba785583f50d83366cbc9dbc",
+      "edit": {
+        "frames": 36,
+        "start_frame": 254,
+        "duration": 3,
+        "retime": false,
+        "keep": null
+      }
+    }
+  ]
+}

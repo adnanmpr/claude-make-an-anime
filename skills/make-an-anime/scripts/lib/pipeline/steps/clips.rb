@@ -71,7 +71,7 @@ module Pipeline
         # RECUT=1: cut the already-downloaded H3 clip again (new box/key/frames) instead of calling fal.
         prev = project[key]&.dig("items", name)
         if ENV["RECUT"] == "1" && prev&.dig("url") && File.exist?(local = project.path("04_clip_#{name}.mp4"))
-          return [local, prev.slice("endpoint", "request_id", "input", "url", "draft_id", "seed").transform_keys(&:to_sym)]
+          return [local, prev.slice("endpoint", "request_id", "input", "url", "draft_id", "draft_expires_at", "draft_receipt", "seed").transform_keys(&:to_sym)]
         end
         generation = VideoGeneration.new(project: project, spec: spec.merge("audio" => (spec["audio_at"] ? spec.fetch("audio", true) : false)), client: client)
         seconds = generation.seconds(spec.fetch("seconds", 5))
@@ -88,7 +88,8 @@ module Pipeline
           )
         end
         url = result.output.fetch("video")["url"]
-        [download(url, "04_clip_#{name}.mp4"), generation.metadata(result).merge(url: url)]
+        path = download(url, "04_clip_#{name}.mp4")
+        [path, generation.metadata(result, path: path).merge(url: url)]
       end
 
       # `seconds` of a full-song-aligned track (spec audio:) from this section's audio_at, as H3's target audio: the section's song offset
